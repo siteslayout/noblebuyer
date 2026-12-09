@@ -1,0 +1,1039 @@
+
+/* =========================================
+   NOBLEBUYER — PREMIUM HOMEPAGE STYLESHEET
+   Palette: Forest Green, Gold & Ivory
+========================================= */
+
+:root {
+    --green: #173d32;
+    --green-dark: #102d25;
+    --green-light: #285647;
+    --gold: #c5a15b;
+    --gold-light: #dfc58e;
+    --ivory: #faf8f2;
+    --cream: #f1ede3;
+    --white: #ffffff;
+    --text: #26332e;
+    --muted: #737b75;
+    --border: #e8e3d8;
+    --shadow: 0 12px 35px rgba(27, 48, 39, 0.08);
+    --radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: min(1180px, 90%);
+    margin: 0 auto;
+}
+
+section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 600;
+    color: var(--green);
+    line-height: 1.25;
+    margin-bottom: 13px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: #9a7b3e;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.site-header {
+    background: var(--green-dark);
+    color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.12);
+}
+
+.header-inner {
+    min-height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.logo,
+.site-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.logo-mark,
+.site-logo svg {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: var(--white);
+}
+
+.logo-text span {
+    color: var(--gold-light);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 27px;
+}
+
+.main-nav a {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+    font-weight: 500;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--gold-light);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+}
+
+.login-btn,
+.signup-btn {
+    padding: 10px 17px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.login-btn {
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.login-btn:hover {
+    border-color: var(--gold-light);
+    color: var(--gold-light);
+}
+
+.signup-btn {
+    background: var(--gold);
+    color: var(--green-dark);
+    border: 1px solid var(--gold);
+}
+
+.signup-btn:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 0;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* =========================================
+   SEARCH BAR
+========================================= */
+
+.search-section {
+    padding: 23px 0;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+}
+
+.search-wrapper {
+    max-width: 720px;
+    margin: auto;
+    position: relative;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: var(--white);
+    border: 1px solid #ddd5c5;
+    border-radius: 7px;
+    padding: 5px 7px 5px 20px;
+    box-shadow: 0 4px 15px rgba(32, 49, 39, 0.04);
+    transition: var(--transition);
+}
+
+.search-box:focus-within {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(197, 161, 91, 0.12);
+}
+
+.search-box input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    padding: 12px 8px;
+    font-size: 14px;
+    color: var(--text);
+    background: transparent;
+}
+
+.search-box input::placeholder {
+    color: #969b96;
+}
+
+.search-box button {
+    background: var(--green);
+    color: white;
+    border: 0;
+    padding: 12px 24px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.search-box button:hover {
+    background: var(--green-light);
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+    background:
+        radial-gradient(ellipse at 85% 15%, rgba(197, 161, 91, 0.12), transparent 38%),
+        linear-gradient(135deg, #faf8f2 0%, #f3efe5 100%);
+    padding: 105px 0 110px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: clamp(43px, 7vw, 76px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 23px;
+}
+
+.hero h1 span {
+    color: #a98747;
+}
+
+.hero p {
+    color: #69736d;
+    font-size: 17px;
+    max-width: 610px;
+    margin: 0 auto 32px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 26px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.primary-btn {
+    background: var(--green);
+    color: white;
+    border: 1px solid var(--green);
+}
+
+.primary-btn:hover {
+    background: var(--green-light);
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    border: 1px solid var(--gold);
+    color: var(--green);
+    background: transparent;
+}
+
+.secondary-btn:hover {
+    background: var(--gold);
+    color: white;
+}
+
+/* =========================================
+   CATEGORY SECTION
+========================================= */
+
+.categories-section {
+    background: var(--white);
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.category-card {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px 25px;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: var(--gold);
+}
+
+.category-icon {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #eae6d9;
+    color: var(--green);
+    font-size: 25px;
+}
+
+.category-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: var(--green);
+    margin-bottom: 5px;
+}
+
+.category-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.category-card .arrow {
+    margin-left: auto;
+    color: var(--gold);
+    font-size: 21px;
+}
+
+/* =========================================
+   GENERAL CONTENT CARDS
+========================================= */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.content-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.content-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+.card-image {
+    width: 100%;
+    height: 215px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 23px;
+}
+
+.card-label {
+    color: #a38345;
+    text-transform: uppercase;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+    display: inline-block;
+}
+
+.content-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: 21px;
+    line-height: 1.35;
+    margin-bottom: 10px;
+}
+
+.content-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.card-link {
+    display: inline-block;
+    margin-top: 17px;
+    color: var(--green);
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.card-link:hover {
+    color: #a38345;
+}
+
+/* =========================================
+   THE ART OF FINDING A GOOD BUY
+========================================= */
+
+.good-buy-section {
+    background: var(--green);
+    color: white;
+}
+
+.good-buy-section .section-heading h2 {
+    color: white;
+}
+
+.good-buy-section .section-heading p {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.good-buy-section .eyebrow {
+    color: var(--gold-light);
+}
+
+.gift-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.gift-card {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    padding: 29px 25px;
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.gift-card:hover {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.gift-card .gift-icon {
+    font-size: 28px;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+}
+
+.gift-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin-bottom: 8px;
+    color: white;
+}
+
+.gift-card p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+}
+
+.gift-card a {
+    display: inline-block;
+    margin-top: 17px;
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================
+   POPULAR COMPARISONS
+========================================= */
+
+.comparisons-section {
+    background: var(--cream);
+}
+
+.comparison-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 27px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.comparison-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.comparison-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--green);
+    margin-bottom: 13px;
+}
+
+.comparison-vs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 18px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.comparison-vs span:nth-child(2) {
+    background: var(--gold);
+    color: white;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+/* =========================================
+   SHOP BY BUDGET
+========================================= */
+
+.budget-section {
+    background: white;
+}
+
+.budget-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.budget-card {
+    padding: 32px 15px;
+    text-align: center;
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.budget-card:hover {
+    background: var(--green);
+    color: white;
+    transform: translateY(-5px);
+    border-color: var(--green);
+}
+
+.budget-card span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.budget-card:hover span {
+    color: var(--gold-light);
+}
+
+.budget-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    color: var(--green);
+}
+
+.budget-card:hover h3 {
+    color: white;
+}
+
+.budget-card p {
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* =========================================
+   EDITOR'S PICKS
+========================================= */
+
+.editors-section {
+    background: var(--ivory);
+}
+
+/* =========================================
+   LATEST GUIDES
+========================================= */
+
+.latest-section {
+    background: white;
+}
+
+/* =========================================
+   WHY NOBLEBUYER
+========================================= */
+
+.why-section {
+    background: var(--cream);
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    text-align: center;
+}
+
+.why-card {
+    padding: 25px;
+}
+
+.why-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 17px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--green);
+    color: var(--gold-light);
+    font-size: 26px;
+}
+
+.why-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: 20px;
+    margin-bottom: 9px;
+}
+
+.why-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =========================================
+   NEWSLETTER
+========================================= */
+
+.newsletter-section {
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 75px 0;
+}
+
+.newsletter-content {
+    max-width: 650px;
+    margin: auto;
+}
+
+.newsletter-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 4vw, 40px);
+    margin-bottom: 13px;
+}
+
+.newsletter-content p {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.newsletter-form {
+    display: flex;
+    max-width: 510px;
+    margin: auto;
+    gap: 8px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 17px;
+    border: 1px solid transparent;
+    outline: none;
+    border-radius: 5px;
+}
+
+.newsletter-form button {
+    background: var(--gold);
+    color: var(--green-dark);
+    border: 0;
+    padding: 14px 22px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.newsletter-form button:hover {
+    background: var(--gold-light);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+    background: #102820;
+    color: white;
+    padding: 65px 0 25px;
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 70px;
+    padding-bottom: 45px;
+}
+
+.footer-brand p {
+    max-width: 400px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+.footer-links h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.footer-links nav {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--gold-light);
+    padding-left: 4px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 11px;
+}
+
+/* =========================================
+   RESPONSIVE — TABLETS
+========================================= */
+
+@media (max-width: 1000px) {
+    .main-nav {
+        gap: 15px;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .logo-text {
+        font-size: 21px;
+    }
+
+    .header-inner {
+        gap: 15px;
+    }
+
+    .category-grid,
+    .card-grid,
+    .gift-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .budget-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+    section {
+        padding: 65px 0;
+    }
+
+    .header-inner {
+        min-height: 72px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .logo-mark,
+    .site-logo svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    .logo-text {
+        font-size: 21px;
+    }
+
+    .header-actions {
+        margin-left: auto;
+        gap: 7px;
+    }
+
+    .login-btn,
+    .signup-btn {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 3;
+    }
+
+    .main-nav {
+        display: none;
+        width: 100%;
+        order: 4;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 0 15px;
+    }
+
+    .main-nav.active {
+        display: flex;
+    }
+
+    .main-nav a {
+        padding: 11px 5px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 75px 0 80px;
+    }
+
+    .hero h1 {
+        letter-spacing: -0.7px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .category-grid,
+    .card-grid,
+    .gift-grid,
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card {
+        padding: 22px;
+    }
+
+    .card-image {
+        height: 220px;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+}
+
+@media (max-width: 450px) {
+    .container {
+        width: 91%;
+    }
+
+    .logo-text {
+        font-size: 18px;
+    }
+
+    .logo-mark,
+    .site-logo svg {
+        width: 35px;
+        height: 35px;
+    }
+
+    .header-inner {
+        gap: 7px;
+    }
+
+    .login-btn,
+    .signup-btn {
+        padding: 7px 9px;
+        font-size: 10px;
+    }
+
+    .search-box {
+        padding-left: 10px;
+    }
+
+    .search-box input {
+        font-size: 12px;
+        padding: 11px 5px;
+    }
+
+    .search-box button {
+        padding: 11px 14px;
+        font-size: 11px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+    }
+
+    .budget-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-form button {
+        width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
