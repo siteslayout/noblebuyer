@@ -155,8 +155,7 @@
     transition: color 0.25s ease;
 }
 
-      .main-nav a:hover,
-.main-nav a.active {
+     .main-nav a:hover {
     color: var(--gold-light);
 }
        
