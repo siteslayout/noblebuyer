@@ -147,12 +147,13 @@
         }
 
         .main-nav a {
-            color: #F4EFE5;
-            font-size: 13px;
-            font-weight: 500;
-            position: relative;
-            transition: color 0.25s ease;
-        }
+    display: inline-block;
+    color: #F4EFE5;
+    font-size: 13px;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.25s ease;
+}
 
         .main-nav a:hover,
         .main-nav a.active {
