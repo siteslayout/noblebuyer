@@ -751,13 +751,12 @@
             padding: 55px 0 20px;
         }
 
-        .footer-main {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            gap: 70px;
-            padding-bottom: 38px;
-        }
-
+       .footer-main {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 38px;
+}
         .footer-brand .brand {
             margin-bottom: 18px;
         }
