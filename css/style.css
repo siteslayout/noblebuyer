@@ -761,11 +761,12 @@
             margin-bottom: 18px;
         }
 
-       .footer-description {
+     .footer-description {
     color: #D7D0C2;
     font-size: 13px;
     max-width: 300px;
     line-height: 1.8;
+    text-align: justify;
 }
 
         .footer-navigation h3 {
