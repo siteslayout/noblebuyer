@@ -761,12 +761,12 @@
             margin-bottom: 18px;
         }
 
-        .footer-description {
-            color: #D7D0C2;
-            font-size: 13px;
-            max-width: 430px;
-            line-height: 1.9;
-        }
+       .footer-description {
+    color: #D7D0C2;
+    font-size: 13px;
+    max-width: 300px;
+    line-height: 1.8;
+}
 
         .footer-navigation h3 {
             color: var(--gold-light);
@@ -1092,9 +1092,10 @@
     gap: 30px;
 }
 
-            .footer-description {
-                font-size: 11px;
-            }
+           .footer-description {
+    font-size: 11px;
+    max-width: 100%;
+}
 
             .footer-navigation h3 {
                 font-size: 17px;
