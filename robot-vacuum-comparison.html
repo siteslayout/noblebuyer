@@ -1315,5 +1315,32 @@
     }
 </script>
 
+<!-- NobleBuyer Go to Top Button -->
+<button class="article-back-to-top" id="articleBackToTop"
+        type="button" aria-label="Go to top">
+    ↑
+</button>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const backToTop = document.getElementById("articleBackToTop");
+
+    window.addEventListener("scroll", function () {
+        if (window.scrollY > 350) {
+            backToTop.classList.add("visible");
+        } else {
+            backToTop.classList.remove("visible");
+        }
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+});
+</script>
+
 </body>
 </html>
