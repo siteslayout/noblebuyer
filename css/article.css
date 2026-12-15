@@ -563,6 +563,7 @@
 }
 
 
+
 /* ARTICLE SIDEBAR */
 
 .article-sidebar {
@@ -573,6 +574,14 @@
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: #C49A62 #F4EFE5;
+}
+
+/* Keep In This Guide at the top */
+.article-sidebar .sidebar-card:first-child {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #FFFFFF;
 }
 
 .sidebar-card {
@@ -606,6 +615,7 @@
 .sidebar-card a:hover {
     color: var(--article-green);
 }
+
 
 /* ARTICLE END */
 
