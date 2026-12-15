@@ -566,23 +566,19 @@
 
 /* ARTICLE SIDEBAR */
 
+
 .article-sidebar {
     position: sticky;
-    top: 25px;
+    top: 105px;
     align-self: start;
-    max-height: calc(100vh - 50px);
+    max-height: calc(100vh - 125px);
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: #C49A62 #F4EFE5;
 }
 
-/* Keep In This Guide at the top */
-.article-sidebar .sidebar-card:first-child {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    background: #FFFFFF;
-}
+
+
 
 .sidebar-card {
     padding: 18px 22px;
