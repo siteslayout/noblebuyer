@@ -807,28 +807,29 @@
 }
 
 /* ========================================
-   NOBLEBUYER VIDEO SECTION
+   NOBLEBUYER RESPONSIVE VIDEO SECTION
 ======================================== */
 
 .article-video-section {
-    margin: 45px 0 55px;
-    padding: 30px;
+    display: block;
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 40px 0;
+    padding: 24px;
+    box-sizing: border-box;
+    overflow: hidden;
     background: #FBF9F4;
     border: 1px solid #E8DDCA;
     border-radius: 18px;
 }
 
 .article-video-section .article-section-heading {
-    text-align: center;
+    width: 100%;
     max-width: 720px;
-    margin: 0 auto 25px;
-}
-
-.article-video-section .product-label {
-    color: #C49A62;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2px;
+    margin: 0 auto 24px;
+    text-align: center;
 }
 
 .article-video-section h2 {
@@ -845,79 +846,38 @@
 }
 
 .article-video-wrapper {
+    position: relative;
+    display: block;
     width: 100%;
-    max-width: 900px;
+    max-width: 100%;
+    min-width: 0;
     margin: 0 auto;
     overflow: hidden;
     border-radius: 14px;
     background: #183D32;
-    box-shadow: 0 10px 28px rgba(24, 61, 50, 0.15);
 }
 
 .article-video-wrapper video {
     display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    background: #000;
-}
-
-/* Mobile layout */
-@media (max-width: 600px) {
-    .article-video-section {
-        margin: 30px 0;
-        padding: 18px 14px;
-        border-radius: 14px;
-    }
-
-    .article-video-section h2 {
-        font-size: 24px;
-    }
-
-    .article-video-section p {
-        font-size: 14px;
-    }
-
-    .article-video-wrapper {
-        border-radius: 10px;
-    }
-}
-/* FIX: Keep video section within article screen */
-.article-video-section {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    overflow: hidden;
-}
-
-.article-video-section *,
-.article-video-section *::before,
-.article-video-section *::after {
-    box-sizing: border-box;
-    max-width: 100%;
-}
-
-.article-video-wrapper {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    overflow: hidden;
-}
-
-.article-video-wrapper video {
     width: 100%;
     max-width: 100%;
     height: auto;
-    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
 }
 
 @media (max-width: 600px) {
     .article-video-section {
         padding: 16px 12px;
-        margin-left: 0;
-        margin-right: 0;
+        margin: 25px 0;
+    }
+
+    .article-video-section h2 {
+        font-size: 23px;
+    }
+
+    .article-video-section p {
+        font-size: 14px;
     }
 }
-
 
