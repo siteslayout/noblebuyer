@@ -880,4 +880,26 @@
         font-size: 14px;
     }
 }
+/* VIDEO AT ORIGINAL HERO IMAGE SIZE */
+.article-video-hero {
+    width: 100%;
+    max-width: 100%;
+    margin: 25px auto 35px;
+    overflow: hidden;
+}
 
+.article-video-hero video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 14px;
+    background: #000;
+}
+
+@media (max-width: 600px) {
+    .article-video-hero video {
+        border-radius: 10px;
+    }
+}
