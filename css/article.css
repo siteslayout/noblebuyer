@@ -791,6 +791,21 @@
     }
 }
 
+/* ARTICLE LABEL AND BREADCRUMB SIZE IMPROVEMENT */
+
+/* Main NobleBuyer Buying Guide label */
+.article-hero > .product-label {
+    font-size: 15px;
+    letter-spacing: 2.5px;
+    margin-bottom: 20px;
+}
+
+/* Home / Buying Guides / Robot Vacuums */
+.article-breadcrumb {
+    font-size: 16px;
+    font-weight: 500;
+}
+
 
 
 
