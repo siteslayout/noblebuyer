@@ -562,23 +562,29 @@
     line-height: 1.7;
 }
 
+
 /* ARTICLE SIDEBAR */
 
 .article-sidebar {
     position: sticky;
     top: 25px;
+    align-self: start;
+    max-height: calc(100vh - 50px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #C49A62 #F4EFE5;
 }
 
 .sidebar-card {
-    padding: 22px;
-    margin-bottom: 20px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
     border: 1px solid var(--article-border);
     border-radius: 10px;
     background: #FFFFFF;
 }
 
 .sidebar-card h3 {
-    margin: 0 0 13px;
+    margin: 0 0 10px;
     color: var(--article-green);
     font-family: "Playfair Display", Georgia, serif;
     font-size: 20px;
@@ -586,7 +592,7 @@
 
 .sidebar-card a {
     display: block;
-    padding: 8px 0;
+    padding: 7px 0;
     border-bottom: 1px solid var(--article-border);
     color: var(--article-muted);
     font-size: 13px;
