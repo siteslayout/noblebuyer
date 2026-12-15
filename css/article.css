@@ -882,6 +882,42 @@
         border-radius: 10px;
     }
 }
+/* FIX: Keep video section within article screen */
+.article-video-section {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
 
+.article-video-section *,
+.article-video-section *::before,
+.article-video-section *::after {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.article-video-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.article-video-wrapper video {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .article-video-section {
+        padding: 16px 12px;
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
 
 
