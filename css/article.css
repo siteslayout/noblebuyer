@@ -727,11 +727,18 @@
     }
 
     .product-gallery,
-    .product-detail-grid,
-    .pros-cons-grid,
-    .article-sidebar {
-        grid-template-columns: 1fr;
-    }
+.product-detail-grid,
+.pros-cons-grid {
+    grid-template-columns: 1fr;
+}
+
+.article-sidebar {
+    position: static;
+    top: auto;
+    max-height: none;
+    overflow: visible;
+    grid-template-columns: 1fr;
+}
 
     .product-gallery img {
         height: 210px;
