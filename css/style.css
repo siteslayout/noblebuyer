@@ -418,14 +418,16 @@
             gap: 23px;
         }
 
-        .guide-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: 0.3s;
-        }
-
+       .guide-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
         .guide-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 10px 24px rgba(24,61,50,0.08);
@@ -437,9 +439,12 @@
             object-fit: cover;
         }
 
-        .guide-content {
-            padding: 19px;
-        }
+       .guide-content {
+    padding: 19px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
 
         .card-label {
             color: #987044;
@@ -464,10 +469,11 @@
         }
 
         .card-link {
-            color: #89591F;
-            font-size: 13px;
-            font-weight: 700;
-        }
+    color: #89591F;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: auto;
+}
 
         /* GIFT DISCOVERY */
 
