@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore NobleBuyer's Home & Kitchen buying guides. Compare coffee machines, air fryers, blenders, cookware and useful appliances for Canadian homes.">
+    <meta name="keywords" content="home and kitchen buying guides Canada, coffee machines Canada, air fryers, blenders, cookware">
+    <meta name="author" content="NobleBuyer">
+
+    <title>Home &amp; Kitchen Buying Guides | NobleBuyer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ELECTRONICS & TECH PAGE */
+
+        .category-hero {
+            background: #F0EBDD;
+            padding: 85px 0 75px;
+            text-align: center;
+        }
+
+        .category-eyebrow {
+            color: #987044;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .category-hero h1 {
+            font-family: var(--heading-font);
+            color: #183D32;
+            font-size: clamp(36px, 5vw, 52px);
+            line-height: 1.2;
+            margin: 16px 0;
+        }
+
+        .category-hero p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .category-breadcrumb {
+            margin-bottom: 25px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .category-breadcrumb a {
+            color: #89591F;
+            text-decoration: none;
+        }
+
+        .category-breadcrumb span {
+            margin: 0 7px;
+        }
+
+        .category-guides-section {
+            padding: 75px 0 90px;
+            background: #FBF9F4;
+        }
+
+        .category-section-heading {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .category-section-heading h2 {
+            font-family: var(--heading-font);
+            color: #183D32;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .category-section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .category-guide-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+        }
+
+        .category-guide-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+
+        .category-guide-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(24,61,50,0.09);
+        }
+
+        .category-guide-card img {
+            width: 100%;
+            height: 245px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .category-guide-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .category-card-label {
+            color: #987044;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .category-guide-content h3 {
+            font-family: var(--heading-font);
+            color: #183D32;
+            font-size: 25px;
+            margin: 10px 0;
+        }
+
+        .category-guide-content p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .category-guide-link {
+            display: inline-block;
+            color: #89591F;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            margin-top: auto;
+            align-self: flex-start;
+        }
+
+        .category-guide-link:hover {
+            color: #183D32;
+        }
+
+        .coming-soon-card {
+            background: #F4EFE5;
+        }
+
+        .coming-soon-label {
+            display: inline-block;
+            color: #89591F;
+            background: #E8DDCA;
+            border-radius: 30px;
+            padding: 7px 13px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            align-self: flex-start;
+            margin-top: auto;
+        }
+
+        .category-bottom-note {
+            margin-top: 55px;
+            padding: 30px;
+            background: #F0EBDD;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .category-bottom-note h2 {
+            font-family: var(--heading-font);
+            color: #183D32;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .category-bottom-note p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 700px) {
+            .category-hero {
+                padding: 60px 0 55px;
+            }
+
+            .category-guides-section {
+                padding: 55px 0 65px;
+            }
+
+            .category-guide-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .category-guide-card img {
+                height: 215px;
+            }
+
+            .category-section-heading h2 {
+                font-size: 27px;
+            }
+
+            .category-guide-content {
+                padding: 21px;
+            }
+
+            .category-bottom-note {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="container header-main">
+
+        <a href="index.html" class="brand" aria-label="NobleBuyer home">
+            <svg class="brand-symbol" viewBox="0 0 100 100" role="img" aria-label="NB compass logo">
+                <circle cx="50" cy="50" r="37" fill="none" stroke="#C49A62" stroke-width="2.5"/>
+                <circle cx="50" cy="50" r="30" fill="none" stroke="#D6B47F" stroke-width="0.8"/>
+                <path d="M50 3 L56 43 L50 50 L44 43 Z" fill="#D6B47F"/>
+                <path d="M50 97 L44 57 L50 50 L56 57 Z" fill="#C49A62"/>
+                <path d="M3 50 L43 44 L50 50 L43 56 Z" fill="#C49A62" opacity="0.85"/>
+                <path d="M97 50 L57 56 L50 50 L57 44 Z" fill="#D6B47F" opacity="0.85"/>
+                <text x="50" y="59" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="bold" fill="#F4EFE5" letter-spacing="-5">NB</text>
+                <circle cx="50" cy="50" r="3" fill="#C49A62"/>
+            </svg>
+
+            <div>
+                <div class="brand-name">NobleBuyer</div>
+                <div class="brand-tagline">BUY SMARTER. CHOOSE BETTER.</div>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+            ☰
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="index.html#categories" class="active">Categories</a>
+            <a href="index.html#buying-guides">Buying Guides</a>
+            <a href="index.html#comparisons">Comparisons</a>
+            <a href="index.html#budget">Deals</a>
+            <a href="index.html#discovery">Gift Finder</a>
+            <a href="index.html#footer">About</a>
+        </nav>
+
+        <div class="account-actions">
+            <a href="index.html#footer" class="login-link">Login</a>
+            <a href="index.html#footer" class="signup-button">Sign Up</a>
+        </div>
+
+    </div>
+</header>
+
+
+<!-- PAGE HERO -->
+<main>
+
+<section class="category-hero">
+    <div class="container">
+
+        <div class="category-breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="index.html#categories">Categories</a>
+            <span>/</span>
+            <span>Home &amp; Kitchen</span>
+        </div>
+
+        <span class="category-eyebrow">THOUGHTFUL PICKS FOR EVERY HOME</span>
+
+        <h1>Home &amp; Kitchen</h1>
+
+        <p>
+            Discover useful appliances and everyday essentials for a more comfortable, capable home. Explore practical buying guides, compare features and find the right products for your kitchen and home.
+        </p>
+
+    </div>
+</section>
+<!-- FEATURED HOME & KITCHEN MOVING STRIP -->
+<section class="tech-products-section">
+<div class="container">
+<div class="tech-products-heading">
+<span class="category-eyebrow">HANDPICKED FOR YOUR HOME</span>
+<h2>Explore Popular Home &amp; Kitchen</h2>
+<p>Discover helpful appliances and explore our latest buying advice.</p>
+</div>
+<div class="tech-slider"><div class="tech-slider-track">
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1772442363880-17ad476bdfee?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=60&amp;w=900" alt="Espresso machine on a kitchen counter"><h3>Coffee Machines</h3><p>Compare espresso and coffee machines for your home.</p><a href="coffee-espresso-machines-guide.html">Read Guide →</a></article>
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1617622141573-2e00b8a5b9f5?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Air fryer"><h3>Air Fryers</h3><p>Explore convenient cooking options.</p><span class="coming-soon">Coming Soon</span></article>
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Kitchen blender"><h3>Blenders</h3><p>Find options for smoothies and food preparation.</p><span class="coming-soon">Coming Soon</span></article>
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Cookware and kitchen essentials"><h3>Cookware</h3><p>Explore pots, pans and everyday kitchen essentials.</p><span class="coming-soon">Coming Soon</span></article>
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1772442363880-17ad476bdfee?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=60&amp;w=900" alt="Espresso machine on a kitchen counter"><h3>Coffee Machines</h3><p>Compare espresso and coffee machines for your home.</p><a href="coffee-espresso-machines-guide.html">Read Guide →</a></article>
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1617622141573-2e00b8a5b9f5?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Air fryer"><h3>Air Fryers</h3><p>Explore convenient cooking options.</p><span class="coming-soon">Coming Soon</span></article>
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Kitchen blender"><h3>Blenders</h3><p>Find options for smoothies and food preparation.</p><span class="coming-soon">Coming Soon</span></article>
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Cookware and kitchen essentials"><h3>Cookware</h3><p>Explore pots, pans and everyday kitchen essentials.</p><span class="coming-soon">Coming Soon</span></article>
+</div></div></div></section>
+
+<!-- HOME & KITCHEN GUIDES -->
+<section class="category-guides-section">
+<div class="container">
+<div class="category-section-heading">
+<span class="category-eyebrow">SHOP SMARTER</span>
+<h2>Explore Home &amp; Kitchen</h2>
+<p>Practical buying guides for appliances and essentials around your home.</p>
+</div>
+<div class="category-guide-grid">
+<article class="category-guide-card"><img src="https://images.unsplash.com/photo-1772442363880-17ad476bdfee?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=60&amp;w=1200" alt="Espresso machine on a kitchen counter" loading="lazy"><div class="category-guide-content"><span class="category-card-label">COFFEE &amp; ESPRESSO</span><h3>Coffee &amp; Espresso Machines</h3><p>Compare espresso machines, automatic coffee makers and convenient pod systems to find the right coffee setup for your home.</p><a href="coffee-espresso-machines-guide.html" class="category-guide-link">Read Coffee Machine Buying Guide →</a></div></article>
+<article class="category-guide-card coming-soon-card"><img src="https://images.unsplash.com/photo-1617622141573-2e00b8a5b9f5?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Air fryer on a kitchen counter" loading="lazy"><div class="category-guide-content"><span class="category-card-label">EASY EVERYDAY COOKING</span><h3>Air Fryers</h3><p>Explore basket-style and oven-style air fryers, capacity, cooking functions and features worth comparing.</p><span class="coming-soon-label">Coming Soon</span></div></article>
+<article class="category-guide-card coming-soon-card"><img src="https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Blender for kitchen food preparation" loading="lazy"><div class="category-guide-content"><span class="category-card-label">FOOD PREPARATION</span><h3>Blenders &amp; Food Processors</h3><p>Compare personal blenders, countertop models and food processors for smoothies, meal prep and everyday use.</p><span class="coming-soon-label">Coming Soon</span></div></article>
+<article class="category-guide-card coming-soon-card"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Cookware and kitchen essentials" loading="lazy"><div class="category-guide-content"><span class="category-card-label">COOKING ESSENTIALS</span><h3>Cookware &amp; Kitchen Essentials</h3><p>Learn what to look for in cookware sets, frying pans, pots and practical tools for everyday cooking.</p><span class="coming-soon-label">Coming Soon</span></div></article>
+<article class="category-guide-card coming-soon-card"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Small appliances on a kitchen counter" loading="lazy"><div class="category-guide-content"><span class="category-card-label">KITCHEN APPLIANCES</span><h3>Small Kitchen Appliances</h3><p>Discover useful everyday appliances such as electric kettles, toasters, rice cookers and food choppers.</p><span class="coming-soon-label">Coming Soon</span></div></article>
+<article class="category-guide-card coming-soon-card"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Home water filtration system" loading="lazy"><div class="category-guide-content"><span class="category-card-label">CLEANER DRINKING WATER</span><h3>Water Filters &amp; Purifiers</h3><p>Explore water filter pitchers, countertop systems and under-sink filtration options for your home.</p><span class="coming-soon-label">Coming Soon</span></div></article>
+</div>
+<div class="category-bottom-note"><h2>Make Everyday Living a Little Better</h2><p>We focus on practical research, useful comparisons and clear buying advice to help Canadian shoppers choose home and kitchen products with confidence.</p></div>
+</div></section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="site-footer" id="footer">
+
+    <div class="container">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="brand">
+
+                    <svg class="brand-symbol" viewBox="0 0 100 100" role="img" aria-label="NB compass logo">
+                        <circle cx="50" cy="50" r="37" fill="none" stroke="#C49A62" stroke-width="2.5"/>
+                        <circle cx="50" cy="50" r="30" fill="none" stroke="#D6B47F" stroke-width="0.8"/>
+                        <path d="M50 3 L56 43 L50 50 L44 43 Z" fill="#D6B47F"/>
+                        <path d="M50 97 L44 57 L50 50 L56 57 Z" fill="#C49A62"/>
+                        <path d="M3 50 L43 44 L50 50 L43 56 Z" fill="#C49A62" opacity="0.85"/>
+                        <path d="M97 50 L57 56 L50 50 L57 44 Z" fill="#D6B47F" opacity="0.85"/>
+                        <text x="50" y="59" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="bold" fill="#F4EFE5" letter-spacing="-5">NB</text>
+                        <circle cx="50" cy="50" r="3" fill="#C49A62"/>
+                    </svg>
+
+                    <div>
+                        <div class="brand-name">NobleBuyer</div>
+                        <div class="brand-tagline">BUY SMARTER. CHOOSE BETTER.</div>
+                    </div>
+
+                </a>
+
+                <p class="footer-description">
+                    Helping Canadian shoppers make thoughtful
+                    choices through useful buying guides,
+                    clear comparisons and practical product research.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Explore NobleBuyer</h3>
+
+                <a href="index.html">Home</a>
+                <a href="index.html#categories">Categories</a>
+                <a href="index.html#buying-guides">Buying Guides</a>
+                <a href="index.html#comparisons">Comparisons</a>
+                <a href="index.html#budget">Deals</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Information</h3>
+
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms.html">Terms &amp; Conditions</a>
+                <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+                <a href="cookie-policy.html">Cookie Policy</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>© 2026 NobleBuyer. All rights reserved.</p>
+            <p>Buy Smarter. Choose Better.</p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- MOBILE NAVIGATION -->
+<script>
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    if (menuToggle && mainNav) {
+        menuToggle.addEventListener("click", function () {
+            mainNav.classList.toggle("active");
+        });
+    }
+</script>
+
+</body>
+</html>
