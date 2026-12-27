@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore NobleBuyer lifestyle and outdoor buying guides. Compare clothing, footwear, travel luggage, bags, camping gear and outdoor essentials for Canadian shoppers.">
+    <meta name="keywords" content="lifestyle outdoors buying guides Canada, clothing, outerwear, footwear, luggage, backpacks, camping gear">
+    <meta name="author" content="NobleBuyer">
+
+    <title>Lifestyle &amp; Outdoors Buying Guides | NobleBuyer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ELECTRONICS & TECH PAGE */
+
+        .category-hero {
+            background: #F0EBDD;
+            padding: 85px 0 75px;
+            text-align: center;
+        }
+
+        .category-eyebrow {
+            color: #987044;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .category-hero h1 {
+            font-family: var(--heading-font);
+            color: #183D32;
+            font-size: clamp(36px, 5vw, 52px);
+            line-height: 1.2;
+            margin: 16px 0;
+        }
+
+        .category-hero p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .category-breadcrumb {
+            margin-bottom: 25px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .category-breadcrumb a {
+            color: #89591F;
+            text-decoration: none;
+        }
+
+        .category-breadcrumb span {
+            margin: 0 7px;
+        }
+
+        .category-guides-section {
+            padding: 75px 0 90px;
+            background: #FBF9F4;
+        }
+
+        .category-section-heading {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .category-section-heading h2 {
+            font-family: var(--heading-font);
+            color: #183D32;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .category-section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .category-guide-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+        }
+
+        .category-guide-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+
+        .category-guide-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(24,61,50,0.09);
+        }
+
+        .category-guide-card img {
+            width: 100%;
+            height: 245px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .category-guide-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .category-card-label {
+            color: #987044;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .category-guide-content h3 {
+            font-family: var(--heading-font);
+            color: #183D32;
+            font-size: 25px;
+            margin: 10px 0;
+        }
+
+        .category-guide-content p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .category-guide-link {
+            display: inline-block;
+            color: #89591F;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            margin-top: auto;
+            align-self: flex-start;
+        }
+
+        .category-guide-link:hover {
+            color: #183D32;
+        }
+
+        .coming-soon-card {
+            background: #F4EFE5;
+        }
+
+        .coming-soon-label {
+            display: inline-block;
+            color: #89591F;
+            background: #E8DDCA;
+            border-radius: 30px;
+            padding: 7px 13px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            align-self: flex-start;
+            margin-top: auto;
+        }
+
+        .category-bottom-note {
+            margin-top: 55px;
+            padding: 30px;
+            background: #F0EBDD;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .category-bottom-note h2 {
+            font-family: var(--heading-font);
+            color: #183D32;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .category-bottom-note p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 700px) {
+            .category-hero {
+                padding: 60px 0 55px;
+            }
+
+            .category-guides-section {
+                padding: 55px 0 65px;
+            }
+
+            .category-guide-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .category-guide-card img {
+                height: 215px;
+            }
+
+            .category-section-heading h2 {
+                font-size: 27px;
+            }
+
+            .category-guide-content {
+                padding: 21px;
+            }
+
+            .category-bottom-note {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="container header-main">
+
+        <a href="index.html" class="brand" aria-label="NobleBuyer home">
+            <svg class="brand-symbol" viewBox="0 0 100 100" role="img" aria-label="NB compass logo">
+                <circle cx="50" cy="50" r="37" fill="none" stroke="#C49A62" stroke-width="2.5"/>
+                <circle cx="50" cy="50" r="30" fill="none" stroke="#D6B47F" stroke-width="0.8"/>
+                <path d="M50 3 L56 43 L50 50 L44 43 Z" fill="#D6B47F"/>
+                <path d="M50 97 L44 57 L50 50 L56 57 Z" fill="#C49A62"/>
+                <path d="M3 50 L43 44 L50 50 L43 56 Z" fill="#C49A62" opacity="0.85"/>
+                <path d="M97 50 L57 56 L50 50 L57 44 Z" fill="#D6B47F" opacity="0.85"/>
+                <text x="50" y="59" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="bold" fill="#F4EFE5" letter-spacing="-5">NB</text>
+                <circle cx="50" cy="50" r="3" fill="#C49A62"/>
+            </svg>
+
+            <div>
+                <div class="brand-name">NobleBuyer</div>
+                <div class="brand-tagline">BUY SMARTER. CHOOSE BETTER.</div>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+            ☰
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="index.html#categories" class="active">Categories</a>
+            <a href="index.html#buying-guides">Buying Guides</a>
+            <a href="index.html#comparisons">Comparisons</a>
+            <a href="index.html#budget">Deals</a>
+            <a href="index.html#discovery">Gift Finder</a>
+            <a href="index.html#footer">About</a>
+        </nav>
+
+        <div class="account-actions">
+            <a href="index.html#footer" class="login-link">Login</a>
+            <a href="index.html#footer" class="signup-button">Sign Up</a>
+        </div>
+
+    </div>
+</header>
+
+
+<!-- PAGE HERO -->
+<main>
+
+<section class="category-hero">
+    <div class="container">
+
+        <div class="category-breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="index.html#categories">Categories</a>
+            <span>/</span>
+            <span>Lifestyle &amp; Outdoors</span>
+        </div>
+
+        <span class="category-eyebrow">INSPIRED FOR EVERYDAY LIFE &amp; ADVENTURE</span>
+
+        <h1>Lifestyle &amp; Outdoors</h1>
+
+        <p>
+            Explore clothing, footwear, travel essentials and outdoor gear for everyday life and new adventures. Discover practical buying advice and compare features before you choose.
+        </p>
+
+    </div>
+</section>
+<!-- FEATURED LIFESTYLE & OUTDOORS MOVING STRIP -->
+<section class="tech-products-section">
+<div class="container">
+<div class="tech-products-heading">
+<span class="category-eyebrow">MADE FOR EVERYDAY LIFE &amp; ADVENTURE</span>
+<h2>Explore Popular Lifestyle &amp; Outdoors</h2>
+<p>Discover clothing, travel essentials and outdoor gear worth exploring.</p>
+</div>
+<div class="tech-slider"><div class="tech-slider-track">
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Clothing and outerwear"><h3>Clothing &amp; Outerwear</h3><p>Explore everyday styles, seasonal layers and outerwear.</p><span class="coming-soon">Coming Soon</span></article>
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Footwear"><h3>Footwear</h3><p>Find shoes and boots for daily wear and outdoor activities.</p><span class="coming-soon">Coming Soon</span></article>
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Travel backpack and luggage"><h3>Luggage &amp; Travel</h3><p>Prepare for trips with practical luggage and travel accessories.</p><span class="coming-soon">Coming Soon</span></article>
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Everyday bags"><h3>Backpacks &amp; Everyday Bags</h3><p>Explore bags for work, travel and everyday use.</p><span class="coming-soon">Coming Soon</span></article>
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Camping tent outdoors"><h3>Camping Essentials</h3><p>Discover useful gear for comfortable outdoor stays.</p><span class="coming-soon">Coming Soon</span></article>
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Outdoor recreation in nature"><h3>Outdoor Recreation</h3><p>Get ready for hiking, picnics and seasonal activities.</p><span class="coming-soon">Coming Soon</span></article>
+<!-- REPEATED CARDS FOR CONTINUOUS MOVEMENT -->
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Clothing and outerwear"><h3>Clothing &amp; Outerwear</h3><p>Explore everyday styles, seasonal layers and outerwear.</p><span class="coming-soon">Coming Soon</span></article>
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Footwear"><h3>Footwear</h3><p>Find shoes and boots for daily wear and outdoor activities.</p><span class="coming-soon">Coming Soon</span></article>
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Travel backpack and luggage"><h3>Luggage &amp; Travel</h3><p>Prepare for trips with practical luggage and travel accessories.</p><span class="coming-soon">Coming Soon</span></article>
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Everyday bags"><h3>Backpacks &amp; Everyday Bags</h3><p>Explore bags for work, travel and everyday use.</p><span class="coming-soon">Coming Soon</span></article>
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Camping tent outdoors"><h3>Camping Essentials</h3><p>Discover useful gear for comfortable outdoor stays.</p><span class="coming-soon">Coming Soon</span></article>
+<article class="tech-product-card"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Outdoor recreation in nature"><h3>Outdoor Recreation</h3><p>Get ready for hiking, picnics and seasonal activities.</p><span class="coming-soon">Coming Soon</span></article>
+</div></div></div></section>
+
+<!-- LIFESTYLE & OUTDOORS GUIDES -->
+<section class="category-guides-section">
+<div class="container">
+<div class="category-section-heading">
+<span class="category-eyebrow">SHOP SMARTER</span>
+<h2>Explore Lifestyle &amp; Outdoors</h2>
+<p>Practical buying guides for everyday style, travel and outdoor adventures.</p>
+</div>
+<div class="category-guide-grid">
+<article class="category-guide-card coming-soon-card"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Clothing and outerwear" loading="lazy"><div class="category-guide-content"><span class="category-card-label">EVERYDAY STYLE &amp; SEASONAL LAYERS</span><h3>Clothing &amp; Outerwear</h3><p>Explore everyday clothing, jackets, winter coats, rainwear, sweaters and outdoor clothing for changing Canadian seasons.</p><span class="coming-soon-label">Coming Soon</span></div></article>
+<article class="category-guide-card coming-soon-card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Shoes and footwear" loading="lazy"><div class="category-guide-content"><span class="category-card-label">SHOES FOR EVERY OCCASION</span><h3>Footwear</h3><p>Compare walking shoes, hiking boots, winter boots, casual shoes and sandals for comfort, fit and everyday use.</p><span class="coming-soon-label">Coming Soon</span></div></article>
+<article class="category-guide-card coming-soon-card"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Travel backpack and luggage" loading="lazy"><div class="category-guide-content"><span class="category-card-label">TRAVEL SMARTER</span><h3>Luggage &amp; Travel Accessories</h3><p>Explore suitcases, carry-on luggage, travel organisers, packing cubes and useful travel essentials.</p><span class="coming-soon-label">Coming Soon</span></div></article>
+<article class="category-guide-card coming-soon-card"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Handbags and everyday bags" loading="lazy"><div class="category-guide-content"><span class="category-card-label">CARRY YOUR ESSENTIALS</span><h3>Backpacks &amp; Everyday Bags</h3><p>Find backpacks, handbags, laptop bags, duffel bags and everyday carry options for work and travel.</p><span class="coming-soon-label">Coming Soon</span></div></article>
+<article class="category-guide-card coming-soon-card"><img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Camping tent in the outdoors" loading="lazy"><div class="category-guide-content"><span class="category-card-label">ADVENTURE OUTDOORS</span><h3>Camping &amp; Outdoor Essentials</h3><p>Compare tents, sleeping bags, camping chairs, portable cooking equipment and useful outdoor accessories.</p><span class="coming-soon-label">Coming Soon</span></div></article>
+<article class="category-guide-card coming-soon-card"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Nature and outdoor recreation" loading="lazy"><div class="category-guide-content"><span class="category-card-label">MAKE THE MOST OF EVERY SEASON</span><h3>Outdoor &amp; Seasonal Recreation</h3><p>Discover hiking accessories, picnic gear, cycling accessories and seasonal outdoor essentials.</p><span class="coming-soon-label">Coming Soon</span></div></article>
+</div>
+<div class="category-bottom-note"><h2>Make Room for Everyday Adventures</h2><p>We focus on practical research, useful comparisons and clear buying advice to help Canadian shoppers choose clothing, travel essentials and outdoor gear with confidence.</p></div>
+</div></section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="site-footer" id="footer">
+
+    <div class="container">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="brand">
+
+                    <svg class="brand-symbol" viewBox="0 0 100 100" role="img" aria-label="NB compass logo">
+                        <circle cx="50" cy="50" r="37" fill="none" stroke="#C49A62" stroke-width="2.5"/>
+                        <circle cx="50" cy="50" r="30" fill="none" stroke="#D6B47F" stroke-width="0.8"/>
+                        <path d="M50 3 L56 43 L50 50 L44 43 Z" fill="#D6B47F"/>
+                        <path d="M50 97 L44 57 L50 50 L56 57 Z" fill="#C49A62"/>
+                        <path d="M3 50 L43 44 L50 50 L43 56 Z" fill="#C49A62" opacity="0.85"/>
+                        <path d="M97 50 L57 56 L50 50 L57 44 Z" fill="#D6B47F" opacity="0.85"/>
+                        <text x="50" y="59" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="bold" fill="#F4EFE5" letter-spacing="-5">NB</text>
+                        <circle cx="50" cy="50" r="3" fill="#C49A62"/>
+                    </svg>
+
+                    <div>
+                        <div class="brand-name">NobleBuyer</div>
+                        <div class="brand-tagline">BUY SMARTER. CHOOSE BETTER.</div>
+                    </div>
+
+                </a>
+
+                <p class="footer-description">
+                    Helping Canadian shoppers make thoughtful
+                    choices through useful buying guides,
+                    clear comparisons and practical product research.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Explore NobleBuyer</h3>
+
+                <a href="index.html">Home</a>
+                <a href="index.html#categories">Categories</a>
+                <a href="index.html#buying-guides">Buying Guides</a>
+                <a href="index.html#comparisons">Comparisons</a>
+                <a href="index.html#budget">Deals</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Information</h3>
+
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms.html">Terms &amp; Conditions</a>
+                <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+                <a href="cookie-policy.html">Cookie Policy</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>© 2026 NobleBuyer. All rights reserved.</p>
+            <p>Buy Smarter. Choose Better.</p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- MOBILE NAVIGATION -->
+<script>
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    if (menuToggle && mainNav) {
+        menuToggle.addEventListener("click", function () {
+            mainNav.classList.toggle("active");
+        });
+    }
+</script>
+
+</body>
+</html>
