@@ -25,6 +25,8 @@
 .headphone-table th{background:#183D32;color:#FBF9F4}
 .headphone-table tr:nth-child(even){background:#FBF9F4}
 .headphone-product-image{width:100%;max-height:260px;object-fit:cover;border-radius:14px}
+.article-hero-video{display:block;width:100%;height:auto;max-height:620px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#183D32}
+.article-hero-video:focus-visible{outline:3px solid #C49A62;outline-offset:4px}
 .product-review .product-image-wrap{margin:20px 0}
 .product-review .product-image-wrap img{max-width:100%;border-radius:14px}
 @media(max-width:650px){.headphone-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -93,8 +95,11 @@
 <span>Buying Guide</span>
 </div>
 <figure class="article-hero-image">
-<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1400&q=85" alt="Over-ear headphones displayed against a clean background" loading="eager">
-<figcaption class="article-image-caption">The right headphones should balance sound, comfort and useful everyday features. Representative image, not a specific product model.</figcaption>
+<video class="article-hero-video" controls playsinline preload="metadata" poster="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1400&q=85" aria-label="NobleBuyer headphones buying guide video">
+<source src="headphones-video.mp4" type="video/mp4">
+Your browser does not support HTML video. Please use a modern browser to watch this guide.
+</video>
+<figcaption class="article-image-caption">Watch the NobleBuyer headphones buying guide. Select play to start the video.</figcaption>
 </figure>
 </div>
 </section>
