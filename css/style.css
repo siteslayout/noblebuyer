@@ -1193,25 +1193,20 @@
 
 .tech-products-section {
     background: #FBF9F4;
-    padding: 65px 0;
+    padding: 35px 0 38px;
     overflow: hidden;
 }
 
 .tech-products-heading {
     text-align: center;
-    margin-bottom: 32px;
-}
-
-.tech-products-heading h2 {
-    font-family: var(--heading-font);
-    color: var(--green);
-    font-size: 32px;
-    margin: 10px 0;
+    margin: 0;
 }
 
 .tech-products-heading p {
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 18px 0 0;
 }
 
 .tech-slider {
@@ -1291,11 +1286,12 @@
 
 @media (max-width: 600px) {
     .tech-products-section {
-        padding: 45px 0;
+        padding: 25px 0 28px;
     }
 
-    .tech-products-heading h2 {
-        font-size: 26px;
+    .tech-products-heading p {
+        font-size: 12px;
+        margin-top: 15px;
     }
 
     .tech-product-card {
