@@ -450,45 +450,78 @@
 </script>
 
 
-<!-- NobleBuyer moving-strip controls: visible side arrows -->
+<!-- NobleBuyer moving-strip controls: continuous loop with independent arrows -->
 <script>
 (function () {
  document.querySelectorAll(".tech-slider").forEach(function (slider) {
-  if (!slider.querySelector(".tech-slider-track") || slider.parentElement.classList.contains("tech-slider-wrap")) return;
+  const track = slider.querySelector(".tech-slider-track");
+  if (!track || slider.parentElement.classList.contains("tech-slider-wrap")) return;
+
   const wrap = document.createElement("div");
   wrap.className = "tech-slider-wrap";
   slider.parentNode.insertBefore(wrap, slider);
   wrap.appendChild(slider);
+
   const left = document.createElement("button");
-  left.type = "button"; left.className = "tech-strip-arrow tech-strip-arrow--left";
-  left.setAttribute("aria-label", "Scroll cards left"); left.textContent = "‹";
+  left.type = "button";
+  left.className = "tech-strip-arrow tech-strip-arrow--left";
+  left.setAttribute("aria-label", "Scroll cards left");
+  left.textContent = "‹";
+
   const right = document.createElement("button");
-  right.type = "button"; right.className = "tech-strip-arrow tech-strip-arrow--right";
-  right.setAttribute("aria-label", "Scroll cards right"); right.textContent = "›";
+  right.type = "button";
+  right.className = "tech-strip-arrow tech-strip-arrow--right";
+  right.setAttribute("aria-label", "Scroll cards right");
+  right.textContent = "›";
   wrap.append(left, right);
-  let manualPauseUntil = 0;
-  const moveByArrow = function (direction) {
-   const maxScroll = Math.max(0, slider.scrollWidth - slider.clientWidth);
+
+  function getLoopWidth() {
+   return track.scrollWidth / 2;
+  }
+
+  function normalizePosition() {
+   const loopWidth = getLoopWidth();
+   if (loopWidth <= slider.clientWidth) return;
+   while (slider.scrollLeft >= loopWidth) slider.scrollLeft -= loopWidth;
+   while (slider.scrollLeft < 0) slider.scrollLeft += loopWidth;
+  }
+
+  function moveByArrow(direction) {
+   const loopWidth = getLoopWidth();
    const step = Math.max(220, slider.clientWidth * 0.65);
-   const target = slider.scrollLeft + direction * step;
-   manualPauseUntil = Date.now() + 1800;
-   if (maxScroll > 2 && direction > 0 && target >= maxScroll - 2) {
-    slider.scrollTo({ left: 0, behavior: "smooth" });
-   } else if (maxScroll > 2 && direction < 0 && slider.scrollLeft <= 2) {
-    slider.scrollTo({ left: maxScroll, behavior: "smooth" });
+
+   if (direction < 0 && slider.scrollLeft <= 2 && loopWidth > slider.clientWidth) {
+    slider.scrollLeft = loopWidth - 1;
    } else {
-    slider.scrollBy({ left: direction * step, behavior: "smooth" });
+    normalizePosition();
    }
-  };
+
+   slider.scrollBy({ left: direction * step, behavior: "smooth" });
+  }
+
   left.addEventListener("click", function () { moveByArrow(-1); });
   right.addEventListener("click", function () { moveByArrow(1); });
+
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  window.setInterval(function () {
-   if (document.hidden || Date.now() < manualPauseUntil || slider.scrollWidth <= slider.clientWidth + 2) return;
-   const maxScroll = Math.max(0, slider.scrollWidth - slider.clientWidth);
-   if (maxScroll > 2 && slider.scrollLeft >= maxScroll - 2) slider.scrollLeft = 0;
-   else slider.scrollLeft += 1.5;
-  }, 30);
+
+  let previousTime = 0;
+  function animate(time) {
+   if (!document.hidden) {
+    if (previousTime) {
+     const elapsed = Math.min(time - previousTime, 50);
+     const loopWidth = getLoopWidth();
+     if (loopWidth > slider.clientWidth) {
+      slider.scrollLeft += elapsed * 0.05;
+      normalizePosition();
+     }
+    }
+    previousTime = time;
+   } else {
+    previousTime = 0;
+   }
+   window.requestAnimationFrame(animate);
+  }
+  window.requestAnimationFrame(animate);
  });
 })();
 </script>
