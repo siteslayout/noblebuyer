@@ -1324,22 +1324,22 @@
     }
     .header-main > .brand {
         order: 1;
-        margin-right: auto;
+        margin-right: 0;
         flex: 0 1 auto;
         min-width: 0;
     }
-    .header-main > .account-actions {
-        order: 2;
-        margin-left: 0;
-        flex: 0 0 auto;
-        white-space: nowrap;
-    }
     .header-main > .menu-toggle {
-        order: 3;
+        order: 2;
         flex: 0 0 auto;
-        margin-left: 0;
+        margin-left: auto;
         padding: 4px 0 4px 2px;
         line-height: 1;
+        white-space: nowrap;
+    }
+    .header-main > .account-actions {
+        order: 3;
+        margin-left: 0;
+        flex: 0 0 auto;
         white-space: nowrap;
     }
     .header-main > .main-nav {
