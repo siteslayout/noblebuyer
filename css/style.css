@@ -1500,3 +1500,31 @@
         transition: none;
     }
 }
+
+
+/* MOVING STRIPS: compact cards, consistent links and manual controls */
+.tech-products-section { padding: 8px 0 10px; }
+.tech-products-heading p { display: none; }
+.tech-slider { position: relative; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; padding: 8px 34px; }
+.tech-slider::-webkit-scrollbar { display: none; }
+.tech-slider-track { animation: none !important; gap: 14px; align-items: stretch; }
+.tech-product-card { width: 205px; min-height: 218px; padding: 10px; display: flex; flex-direction: column; flex-shrink: 0; scroll-snap-align: start; }
+.tech-product-card img { height: 108px; min-height: 108px; object-fit: contain; }
+.tech-product-card h3 { font-size: 16px; line-height: 1.25; min-height: 2.5em; margin: 9px 0 6px; }
+.tech-product-card p { display: none !important; }
+.tech-product-card > a, .tech-product-card > span { display: inline-block; margin-top: auto; padding-top: 7px; font-size: 12px; line-height: 1.25; }
+.tech-strip-arrow { position: absolute; top: 50%; z-index: 5; width: 34px; height: 34px; display: grid; place-items: center; transform: translateY(-50%); border: 1px solid #D6B47F; border-radius: 50%; background: #183D32; color: #FFFFFF; font-size: 25px; line-height: 1; cursor: pointer; box-shadow: 0 3px 10px rgba(24,61,50,.18); }
+.tech-strip-arrow:hover { background: #254F41; }
+.tech-strip-arrow:focus-visible { outline: 3px solid #C49A62; outline-offset: 3px; }
+.tech-strip-arrow--left { left: 2px; }
+.tech-strip-arrow--right { right: 2px; }
+@media (max-width: 600px) {
+ .tech-products-section { padding: 6px 0 8px; }
+ .tech-slider { padding: 7px 29px; }
+ .tech-slider-track { gap: 11px; }
+ .tech-product-card { width: 176px; min-height: 198px; padding: 9px; }
+ .tech-product-card img { height: 94px; min-height: 94px; }
+ .tech-product-card h3 { font-size: 14px; min-height: 2.5em; margin: 8px 0 5px; }
+ .tech-strip-arrow { width: 30px; height: 30px; font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .tech-slider { scroll-behavior: auto; } }
