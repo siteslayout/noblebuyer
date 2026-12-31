@@ -454,35 +454,38 @@
 })();
 </script>
 
-<!-- NobleBuyer moving-strip controls -->
+
+<!-- NobleBuyer moving-strip controls: visible side arrows -->
 <script>
 (function () {
  document.querySelectorAll(".tech-slider").forEach(function (slider) {
-  const track = slider.querySelector(".tech-slider-track");
-  if (!track || slider.dataset.controlsReady === "true") return;
-  slider.dataset.controlsReady = "true";
+  if (!slider.querySelector(".tech-slider-track") || slider.parentElement.classList.contains("tech-slider-wrap")) return;
+  const wrap = document.createElement("div");
+  wrap.className = "tech-slider-wrap";
+  slider.parentNode.insertBefore(wrap, slider);
+  wrap.appendChild(slider);
   const left = document.createElement("button");
   left.type = "button"; left.className = "tech-strip-arrow tech-strip-arrow--left";
-  left.setAttribute("aria-label", "Move strip left"); left.innerHTML = "&#8249;";
+  left.setAttribute("aria-label", "Scroll cards left"); left.textContent = "‹";
   const right = document.createElement("button");
   right.type = "button"; right.className = "tech-strip-arrow tech-strip-arrow--right";
-  right.setAttribute("aria-label", "Move strip right"); right.innerHTML = "&#8250;";
-  slider.append(left, right);
-  function move(direction) { slider.scrollBy({ left: direction * Math.max(190, slider.clientWidth * 0.55), behavior: "smooth" }); }
-  left.addEventListener("click", function () { move(-1); });
-  right.addEventListener("click", function () { move(1); });
+  right.setAttribute("aria-label", "Scroll cards right"); right.textContent = "›";
+  wrap.append(left, right);
+  left.addEventListener("click", function () { slider.scrollBy({ left: -Math.max(220, slider.clientWidth * 0.65), behavior: "smooth" }); });
+  right.addEventListener("click", function () { slider.scrollBy({ left: Math.max(220, slider.clientWidth * 0.65), behavior: "smooth" }); });
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let paused = false;
-  slider.addEventListener("mouseenter", function () { paused = true; });
-  slider.addEventListener("mouseleave", function () { paused = false; });
-  slider.addEventListener("focusin", function () { paused = true; });
-  slider.addEventListener("focusout", function () { paused = false; });
+  wrap.addEventListener("mouseenter", function () { paused = true; });
+  wrap.addEventListener("mouseleave", function () { paused = false; });
+  wrap.addEventListener("focusin", function () { paused = true; });
+  wrap.addEventListener("focusout", function () { paused = false; });
   window.setInterval(function () {
    if (paused || document.hidden || slider.scrollWidth <= slider.clientWidth + 2) return;
+   const track = slider.querySelector(".tech-slider-track");
    const loopPoint = track.scrollWidth / 2;
-   if (slider.scrollLeft >= loopPoint - 2) slider.scrollLeft = 0;
-   else slider.scrollLeft += 2;
-  }, 25);
+   if (loopPoint > slider.clientWidth && slider.scrollLeft >= loopPoint - 2) slider.scrollLeft = 0;
+   else slider.scrollLeft += 1.5;
+  }, 30);
  });
 })();
 </script>
