@@ -474,13 +474,8 @@
   left.addEventListener("click", function () { slider.scrollBy({ left: -Math.max(220, slider.clientWidth * 0.65), behavior: "smooth" }); });
   right.addEventListener("click", function () { slider.scrollBy({ left: Math.max(220, slider.clientWidth * 0.65), behavior: "smooth" }); });
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let paused = false;
-  wrap.addEventListener("mouseenter", function () { paused = true; });
-  wrap.addEventListener("mouseleave", function () { paused = false; });
-  wrap.addEventListener("focusin", function () { paused = true; });
-  wrap.addEventListener("focusout", function () { paused = false; });
   window.setInterval(function () {
-   if (paused || document.hidden || slider.scrollWidth <= slider.clientWidth + 2) return;
+   if (document.hidden || slider.scrollWidth <= slider.clientWidth + 2) return;
    const track = slider.querySelector(".tech-slider-track");
    const loopPoint = track.scrollWidth / 2;
    if (loopPoint > slider.clientWidth && slider.scrollLeft >= loopPoint - 2) slider.scrollLeft = 0;
