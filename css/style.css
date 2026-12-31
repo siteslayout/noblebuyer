@@ -1528,3 +1528,26 @@
  .tech-strip-arrow { width: 30px; height: 30px; font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .tech-slider { scroll-behavior: auto; } }
+
+
+/* VISIBLE SIDE ARROWS FOR EVERY MOVING STRIP */
+.tech-slider-wrap { position: relative !important; width: 100%; max-width: 100%; }
+.tech-slider-wrap .tech-slider { width: 100%; max-width: 100%; overflow-x: auto !important; overflow-y: hidden !important; padding: 8px 48px !important; box-sizing: border-box; scroll-behavior: smooth; }
+.tech-slider-wrap .tech-slider-track { display: flex !important; flex-wrap: nowrap !important; width: max-content !important; min-width: max-content; animation: none !important; transform: none !important; }
+.tech-slider-wrap .tech-strip-arrow {
+ appearance: none; -webkit-appearance: none; position: absolute !important; top: 50% !important; z-index: 100 !important;
+ display: flex !important; align-items: center !important; justify-content: center !important;
+ width: 38px !important; height: 38px !important; padding: 0 !important; margin: 0 !important;
+ border: 1px solid #D6B47F !important; border-radius: 50% !important; background: #183D32 !important;
+ color: #FFFFFF !important; font-family: Arial, sans-serif !important; font-size: 29px !important;
+ font-weight: 400 !important; line-height: 1 !important; opacity: 1 !important; visibility: visible !important;
+ cursor: pointer !important; transform: translateY(-50%) !important; box-shadow: 0 3px 12px rgba(24,61,50,.24) !important;
+}
+.tech-slider-wrap .tech-strip-arrow--left { left: 2px !important; right: auto !important; }
+.tech-slider-wrap .tech-strip-arrow--right { right: 2px !important; left: auto !important; }
+.tech-slider-wrap .tech-strip-arrow:hover { background: #254F41 !important; }
+.tech-slider-wrap .tech-strip-arrow:focus-visible { outline: 3px solid #C49A62 !important; outline-offset: 3px !important; }
+@media (max-width: 600px) {
+ .tech-slider-wrap .tech-slider { padding: 7px 40px !important; }
+ .tech-slider-wrap .tech-strip-arrow { width: 32px !important; height: 32px !important; font-size: 25px !important; }
+}
