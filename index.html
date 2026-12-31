@@ -50,7 +50,7 @@
                 <a href="#comparisons">Comparisons</a>
                 <a href="#budget">Deals</a>
                 <a href="#discovery">Gift Finder</a>
-                <a href="#footer">About</a>
+                <a href="#why-noblebuyer">About</a>
             </nav>
 
             <div class="account-actions">
@@ -931,5 +931,22 @@ window.addEventListener("load", updateActiveNavigation);
 
     </script>
 
+
+<!-- NobleBuyer site-wide Go to Top Button -->
+<button class="article-back-to-top" id="articleBackToTop" type="button" aria-label="Go to top">↑</button>
+<script>
+(function () {
+    const backToTop = document.getElementById("articleBackToTop");
+    if (!backToTop) return;
+    const updateVisibility = function () {
+        backToTop.classList.toggle("visible", window.scrollY > 350);
+    };
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    updateVisibility();
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+})();
+</script>
 </body>
 </html>
