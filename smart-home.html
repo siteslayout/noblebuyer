@@ -314,28 +314,28 @@
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=500&q=85" alt="Robot vacuum cleaner">
                     <h3>Robot Vacuums</h3>
-                    <p>Compare smart cleaning and mopping options.</p>
+                    
                     <a href="robot-vacuum-comparison.html">Read Guide →</a>
                 </article>
 
                 <article class="tech-product-card">
                     <img src="https://assets.aboutamazon.com/dims4/default/c5f4774/2147483647/strip/true/crop/1999x1125%2B1%2B0/resize/2480x1396%21/quality/90/?url=https%3A%2F%2Famazon-blogs-brightspot.s3.amazonaws.com%2F61%2Fa9%2F58dec14a40a9975be506f0c857b8%2Fecho-family-1.png" alt="Amazon Echo smart display family">
                     <h3>Smart Speakers &amp; Displays</h3>
-                    <p>Compare Alexa, Google and Apple voice assistants and screens.</p>
+                    
                     <a href="smart-speakers-displays-guide.html">Read Guide →</a>
                 </article>
 
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=500&q=85" alt="Smart home security camera">
                     <h3>Security Cameras</h3>
-                    <p>Discover connected home security options.</p>
+                    
                     <span class="coming-soon">Coming Soon</span>
                 </article>
 
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=500&q=85" alt="Modern smart lighting">
                     <h3>Smart Lighting</h3>
-                    <p>Explore connected bulbs and lighting systems.</p>
+                    
                     <span class="coming-soon">Coming Soon</span>
                 </article>
 
@@ -343,28 +343,28 @@
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=500&q=85" alt="Robot vacuum cleaner">
                     <h3>Robot Vacuums</h3>
-                    <p>Compare smart cleaning and mopping options.</p>
+                    
                     <a href="robot-vacuum-comparison.html">Read Guide →</a>
                 </article>
 
                 <article class="tech-product-card">
                     <img src="https://assets.aboutamazon.com/dims4/default/c5f4774/2147483647/strip/true/crop/1999x1125%2B1%2B0/resize/2480x1396%21/quality/90/?url=https%3A%2F%2Famazon-blogs-brightspot.s3.amazonaws.com%2F61%2Fa9%2F58dec14a40a9975be506f0c857b8%2Fecho-family-1.png" alt="Amazon Echo smart display family">
                     <h3>Smart Speakers &amp; Displays</h3>
-                    <p>Compare Alexa, Google and Apple voice assistants and screens.</p>
+                    
                     <a href="smart-speakers-displays-guide.html">Read Guide →</a>
                 </article>
 
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=500&q=85" alt="Smart home security camera">
                     <h3>Security Cameras</h3>
-                    <p>Discover connected home security options.</p>
+                    
                     <span class="coming-soon">Coming Soon</span>
                 </article>
 
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=500&q=85" alt="Modern smart lighting">
                     <h3>Smart Lighting</h3>
-                    <p>Explore connected bulbs and lighting systems.</p>
+                    
                     <span class="coming-soon">Coming Soon</span>
                 </article>
 
@@ -569,5 +569,39 @@
  backToTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
 })();
 </script>
+
+<!-- NobleBuyer moving-strip controls -->
+<script>
+(function () {
+ document.querySelectorAll(".tech-slider").forEach(function (slider) {
+  const track = slider.querySelector(".tech-slider-track");
+  if (!track || slider.dataset.controlsReady === "true") return;
+  slider.dataset.controlsReady = "true";
+  const left = document.createElement("button");
+  left.type = "button"; left.className = "tech-strip-arrow tech-strip-arrow--left";
+  left.setAttribute("aria-label", "Move strip left"); left.innerHTML = "&#8249;";
+  const right = document.createElement("button");
+  right.type = "button"; right.className = "tech-strip-arrow tech-strip-arrow--right";
+  right.setAttribute("aria-label", "Move strip right"); right.innerHTML = "&#8250;";
+  slider.append(left, right);
+  function move(direction) { slider.scrollBy({ left: direction * Math.max(190, slider.clientWidth * 0.55), behavior: "smooth" }); }
+  left.addEventListener("click", function () { move(-1); });
+  right.addEventListener("click", function () { move(1); });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let paused = false;
+  slider.addEventListener("mouseenter", function () { paused = true; });
+  slider.addEventListener("mouseleave", function () { paused = false; });
+  slider.addEventListener("focusin", function () { paused = true; });
+  slider.addEventListener("focusout", function () { paused = false; });
+  window.setInterval(function () {
+   if (paused || document.hidden || slider.scrollWidth <= slider.clientWidth + 2) return;
+   const loopPoint = track.scrollWidth / 2;
+   if (slider.scrollLeft >= loopPoint - 2) slider.scrollLeft = 0;
+   else slider.scrollLeft += 2;
+  }, 25);
+ });
+})();
+</script>
+
 </body>
 </html>
