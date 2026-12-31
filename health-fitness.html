@@ -593,8 +593,19 @@
   wrap.append(left, right);
   let manualPauseUntil = 0;
   const moveByArrow = function (direction) {
+   const track = slider.querySelector(".tech-slider-track");
+   const maxScroll = Math.max(0, slider.scrollWidth - slider.clientWidth);
+   const loopLimit = Math.min(track.scrollWidth / 2, maxScroll);
+   const step = Math.max(220, slider.clientWidth * 0.65);
+   const target = slider.scrollLeft + direction * step;
    manualPauseUntil = Date.now() + 1800;
-   slider.scrollBy({ left: direction * Math.max(220, slider.clientWidth * 0.65), behavior: "smooth" });
+   if (loopLimit > 2 && direction > 0 && target >= loopLimit - 2) {
+    slider.scrollTo({ left: 0, behavior: "smooth" });
+   } else if (loopLimit > 2 && direction < 0 && slider.scrollLeft <= 2) {
+    slider.scrollTo({ left: loopLimit - 2, behavior: "smooth" });
+   } else {
+    slider.scrollBy({ left: direction * step, behavior: "smooth" });
+   }
   };
   left.addEventListener("click", function () { moveByArrow(-1); });
   right.addEventListener("click", function () { moveByArrow(1); });
@@ -602,8 +613,9 @@
   window.setInterval(function () {
    if (document.hidden || Date.now() < manualPauseUntil || slider.scrollWidth <= slider.clientWidth + 2) return;
    const track = slider.querySelector(".tech-slider-track");
-   const loopPoint = track.scrollWidth / 2;
-   if (loopPoint > slider.clientWidth && slider.scrollLeft >= loopPoint - 2) slider.scrollLeft = 0;
+   const maxScroll = Math.max(0, slider.scrollWidth - slider.clientWidth);
+   const loopLimit = Math.min(track.scrollWidth / 2, maxScroll);
+   if (loopLimit > 2 && slider.scrollLeft >= loopLimit - 2) slider.scrollLeft = 0;
    else slider.scrollLeft += 1.5;
   }, 30);
  });
