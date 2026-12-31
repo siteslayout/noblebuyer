@@ -1365,3 +1365,55 @@
     .signup-button { padding: 7px 8px; font-size: 10px; }
     .menu-toggle { font-size: 22px; }
 }
+
+
+/* MOBILE HEADER FIT: keep menu, Login and Sign Up on the first row */
+@media (max-width: 600px) {
+    .header-main {
+        flex-wrap: wrap;
+        column-gap: 8px;
+        row-gap: 0;
+    }
+    .header-main > .brand {
+        flex: 0 1 auto;
+        min-width: 0;
+        gap: 6px;
+    }
+    .header-main > .brand .brand-symbol {
+        width: 38px;
+        height: 38px;
+    }
+    .header-main > .brand .brand-name {
+        font-size: 19px;
+        white-space: nowrap;
+    }
+    .header-main > .brand .brand-tagline {
+        display: none;
+    }
+    .header-main > .menu-toggle {
+        order: 2;
+        margin-left: auto;
+        flex: 0 0 auto;
+        font-size: 23px;
+        padding: 2px 0;
+    }
+    .header-main > .account-actions {
+        order: 3;
+        flex: 0 0 auto;
+        gap: 7px;
+        margin-left: 0;
+        white-space: nowrap;
+    }
+    .header-main > .account-actions .login-link {
+        font-size: 11px;
+    }
+    .header-main > .account-actions .signup-button {
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+    .header-main > .main-nav {
+        order: 4;
+        flex: 0 0 100%;
+        width: 100%;
+    }
+}
