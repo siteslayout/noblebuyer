@@ -323,7 +323,7 @@
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=500&q=85" alt="Laptop">
                     <h3>Laptops</h3>
-                    <p>Explore our laptop recommendations.</p>
+                    
                     <a href="laptop-buying-guide.html">View Guide →</a>
                 </article>
 
@@ -331,7 +331,7 @@
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=85" alt="Wireless headphones">
                     <h3>Headphones</h3>
-                    <p>Find headphones for every lifestyle.</p>
+                    
                     <a href="headphones-buying-guide.html">View Guide →</a>
                 </article>
 
@@ -339,7 +339,7 @@
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=85" alt="Smartphone">
                     <h3>Smartphones</h3>
-                    <p>Discover our upcoming smartphone guides.</p>
+                    
                     <a href="javascript:void(0)" class="coming-soon">Coming Soon</a>
                 </article>
 
@@ -347,7 +347,7 @@
                 <article class="tech-product-card">
                     <img src="https://multimedia.bbycastatic.ca/multimedia/products/1500x1500/197/19788/19788294.jpg" alt="Apple iPad Air tablet">
                     <h3>Tablets &amp; iPads</h3>
-                    <p>Compare tablets for study, work and everyday use.</p>
+                    
                     <a href="tablets-ipads-buying-guide.html">View Guide →</a>
                 </article>
 
@@ -356,28 +356,28 @@
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=500&q=85" alt="Laptop">
                     <h3>Laptops</h3>
-                    <p>Explore our laptop recommendations.</p>
+                    
                     <a href="laptop-buying-guide.html">View Guide →</a>
                 </article>
 
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=85" alt="Wireless headphones">
                     <h3>Headphones</h3>
-                    <p>Find headphones for every lifestyle.</p>
+                    
                     <a href="headphones-buying-guide.html">View Guide →</a>
                 </article>
 
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=85" alt="Smartphone">
                     <h3>Smartphones</h3>
-                    <p>Discover our upcoming smartphone guides.</p>
+                    
                     <a href="javascript:void(0)" class="coming-soon">Coming Soon</a>
                 </article>
 
                 <article class="tech-product-card">
                     <img src="https://multimedia.bbycastatic.ca/multimedia/products/1500x1500/197/19788/19788294.jpg" alt="Apple iPad Air tablet">
                     <h3>Tablets &amp; iPads</h3>
-                    <p>Compare tablets for study, work and everyday use.</p>
+                    
                     <a href="tablets-ipads-buying-guide.html">View Guide →</a>
                 </article>
 
@@ -643,5 +643,41 @@
     });
 })();
 </script>
+
+<!-- NobleBuyer moving-strip controls -->
+<script>
+(function () {
+ document.querySelectorAll(".tech-slider").forEach(function (slider) {
+  const track = slider.querySelector(".tech-slider-track");
+  if (!track || slider.dataset.controlsReady === "true") return;
+  slider.dataset.controlsReady = "true";
+  const left = document.createElement("button");
+  left.type = "button"; left.className = "tech-strip-arrow tech-strip-arrow--left";
+  left.setAttribute("aria-label", "Move strip left"); left.innerHTML = "&#8249;";
+  const right = document.createElement("button");
+  right.type = "button"; right.className = "tech-strip-arrow tech-strip-arrow--right";
+  right.setAttribute("aria-label", "Move strip right"); right.innerHTML = "&#8250;";
+  slider.append(left, right);
+  function move(direction) {
+   slider.scrollBy({ left: direction * Math.max(190, slider.clientWidth * 0.55), behavior: "smooth" });
+  }
+  left.addEventListener("click", function () { move(-1); });
+  right.addEventListener("click", function () { move(1); });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let paused = false;
+  slider.addEventListener("mouseenter", function () { paused = true; });
+  slider.addEventListener("mouseleave", function () { paused = false; });
+  slider.addEventListener("focusin", function () { paused = true; });
+  slider.addEventListener("focusout", function () { paused = false; });
+  window.setInterval(function () {
+   if (paused || document.hidden || slider.scrollWidth <= slider.clientWidth + 2) return;
+   const loopPoint = track.scrollWidth / 2;
+   if (slider.scrollLeft >= loopPoint - 2) slider.scrollLeft = 0;
+   else slider.scrollLeft += 2;
+  }, 25);
+ });
+})();
+</script>
+
 </body>
 </html>
