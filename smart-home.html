@@ -571,12 +571,21 @@
 </script>
 
 
-<!-- NobleBuyer moving-strip controls: continuous loop with independent arrows -->
+<!-- NobleBuyer moving-strip controls: continuous loop and independent arrows -->
 <script>
 (function () {
  document.querySelectorAll(".tech-slider").forEach(function (slider) {
   const track = slider.querySelector(".tech-slider-track");
-  if (!track || slider.parentElement.classList.contains("tech-slider-wrap")) return;
+  if (!track || slider.dataset.nobleLoopReady === "true") return;
+  slider.dataset.nobleLoopReady = "true";
+
+  // Duplicate the complete card set so every strip has enough track for a seamless loop.
+  const originalCards = Array.from(track.children);
+  if (!originalCards.length) return;
+  const originalWidth = track.scrollWidth;
+  originalCards.forEach(function (card) {
+   track.appendChild(card.cloneNode(true));
+  });
 
   const wrap = document.createElement("div");
   wrap.className = "tech-slider-wrap";
@@ -596,44 +605,38 @@
   right.textContent = "›";
   wrap.append(left, right);
 
-  function getLoopWidth() {
-   return track.scrollWidth / 2;
+  let loopWidth = originalWidth;
+  function measureLoop() {
+   // Re-measure after fonts and images settle; the duplicated set is exactly one loop later.
+   loopWidth = track.scrollWidth / 2;
+  }
+  window.addEventListener("load", measureLoop, { once: true });
+  window.setTimeout(measureLoop, 500);
+
+  function normalize() {
+   if (loopWidth <= 0) return;
+   if (slider.scrollLeft >= loopWidth) slider.scrollLeft -= loopWidth;
+   else if (slider.scrollLeft < 0) slider.scrollLeft += loopWidth;
   }
 
-  function normalizePosition() {
-   const loopWidth = getLoopWidth();
-   if (loopWidth <= slider.clientWidth) return;
-   while (slider.scrollLeft >= loopWidth) slider.scrollLeft -= loopWidth;
-   while (slider.scrollLeft < 0) slider.scrollLeft += loopWidth;
-  }
-
-  function moveByArrow(direction) {
-   const loopWidth = getLoopWidth();
+  function move(direction) {
    const step = Math.max(220, slider.clientWidth * 0.65);
-
    if (direction < 0 && slider.scrollLeft <= 2 && loopWidth > slider.clientWidth) {
     slider.scrollLeft = loopWidth - 1;
-   } else {
-    normalizePosition();
    }
-
    slider.scrollBy({ left: direction * step, behavior: "smooth" });
   }
-
-  left.addEventListener("click", function () { moveByArrow(-1); });
-  right.addEventListener("click", function () { moveByArrow(1); });
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  left.addEventListener("click", function () { move(-1); });
+  right.addEventListener("click", function () { move(1); });
 
   let previousTime = 0;
   function animate(time) {
    if (!document.hidden) {
     if (previousTime) {
      const elapsed = Math.min(time - previousTime, 50);
-     const loopWidth = getLoopWidth();
-     if (loopWidth > slider.clientWidth) {
-      slider.scrollLeft += elapsed * 0.05;
-      normalizePosition();
+     if (loopWidth > 0) {
+      slider.scrollLeft += elapsed * 0.055;
+      normalize();
      }
     }
     previousTime = time;
