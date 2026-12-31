@@ -40,7 +40,7 @@
 <svg class="brand-symbol" viewBox="0 0 100 100" role="img" aria-label="NB compass logo"><circle cx="50" cy="50" r="37" fill="none" stroke="#C49A62" stroke-width="2.5"/><circle cx="50" cy="50" r="30" fill="none" stroke="#D6B47F" stroke-width="0.8"/><path d="M50 3 L56 43 L50 50 L44 43 Z" fill="#D6B47F"/><path d="M50 97 L44 57 L50 50 L56 57 Z" fill="#C49A62"/><path d="M3 50 L43 44 L50 50 L43 56 Z" fill="#C49A62" opacity="0.85"/><path d="M97 50 L57 56 L50 50 L57 44 Z" fill="#D6B47F" opacity="0.85"/><text x="50" y="59" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="bold" fill="#F4EFE5" letter-spacing="-5">NB</text><circle cx="50" cy="50" r="3" fill="#C49A62"/></svg>
 <div><div class="brand-name">NobleBuyer</div><div class="brand-tagline">BUY SMARTER. CHOOSE BETTER.</div></div></a>
 <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
-<nav class="main-nav" id="mainNav"><a href="index.html">Home</a><a href="index.html#categories">Categories</a><a href="index.html#buying-guides" class="active">Buying Guides</a><a href="index.html#comparisons">Comparisons</a><a href="index.html#budget">Deals</a><a href="index.html#discovery">Gift Finder</a><a href="index.html#footer">About</a></nav>
+<nav class="main-nav" id="mainNav"><a href="index.html">Home</a><a href="index.html#categories">Categories</a><a href="index.html#buying-guides" class="active">Buying Guides</a><a href="index.html#comparisons">Comparisons</a><a href="index.html#budget">Deals</a><a href="index.html#discovery">Gift Finder</a><a href="index.html#why-noblebuyer">About</a></nav>
 <div class="account-actions"><a href="index.html#footer" class="login-link">Login</a><a href="index.html#footer" class="signup-button">Sign Up</a></div>
 </div></header>
 <main>
@@ -177,4 +177,17 @@
 <div class="footer-links"><h3>Information</h3><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="affiliate-disclosure.html">Affiliate Disclosure</a><a href="cookie-policy.html">Cookie Policy</a></div>
 </div><div class="footer-bottom"><p>© 2026 NobleBuyer. All rights reserved.</p><p>Buy Smarter. Choose Better.</p></div></div></footer>
 <script>const menuToggle=document.getElementById("menuToggle");const mainNav=document.getElementById("mainNav");if(menuToggle&&mainNav){menuToggle.addEventListener("click",function(){mainNav.classList.toggle("active");});}</script>
+
+<!-- NobleBuyer site-wide Go to Top Button -->
+<button class="article-back-to-top" id="articleBackToTop" type="button" aria-label="Go to top">↑</button>
+<script>
+(function () {
+ const backToTop = document.getElementById("articleBackToTop");
+ if (!backToTop) return;
+ const updateVisibility = function () { backToTop.classList.toggle("visible", window.scrollY > 350); };
+ window.addEventListener("scroll", updateVisibility, { passive: true });
+ updateVisibility();
+ backToTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+})();
+</script>
 </body></html>
