@@ -319,62 +319,62 @@
                 <a class="tech-product-card" href="fitness-trackers-smartwatches-guide.html" style="display:block;text-decoration:none;color:inherit;">
                     <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Fitness tracker and smartwatch">
                     <h3>Fitness Trackers &amp; Smartwatches</h3>
-                    <p>Compare popular wearables for activity, workouts and everyday health tracking.</p>
+                    
                     <span class="coming-soon">Explore Guide →</span>
                 </a>
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Home workout weights">
                     <h3>Home Workout</h3>
-                    <p>Build a practical workout space at home.</p>
+                    
                     <span class="coming-soon">Coming Soon</span>
                 </article>
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Gym cardio equipment">
                     <h3>Cardio Machines</h3>
-                    <p>Explore equipment for indoor cardio workouts.</p>
+                    
                     <span class="coming-soon">Coming Soon</span>
                 </article>
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Yoga and fitness practice">
                     <h3>Yoga &amp; Pilates</h3>
-                    <p>Find useful accessories for mindful movement.</p>
+                    
                     <span class="coming-soon">Coming Soon</span>
                 </article>
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Fitness and recovery activity">
                     <h3>Recovery Tools</h3>
-                    <p>Explore tools for post-workout recovery routines.</p>
+                    
                     <span class="coming-soon">Coming Soon</span>
                 </article>
 <!-- DUPLICATE CARDS FOR CONTINUOUS MOVEMENT -->
                 <a class="tech-product-card" href="fitness-trackers-smartwatches-guide.html" style="display:block;text-decoration:none;color:inherit;">
                     <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Fitness tracker and smartwatch">
                     <h3>Fitness Trackers &amp; Smartwatches</h3>
-                    <p>Compare popular wearables for activity, workouts and everyday health tracking.</p>
+                    
                     <span class="coming-soon">Explore Guide →</span>
                 </a>
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Home workout weights">
                     <h3>Home Workout</h3>
-                    <p>Build a practical workout space at home.</p>
+                    
                     <span class="coming-soon">Coming Soon</span>
                 </article>
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Gym cardio equipment">
                     <h3>Cardio Machines</h3>
-                    <p>Explore equipment for indoor cardio workouts.</p>
+                    
                     <span class="coming-soon">Coming Soon</span>
                 </article>
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Yoga and fitness practice">
                     <h3>Yoga &amp; Pilates</h3>
-                    <p>Find useful accessories for mindful movement.</p>
+                    
                     <span class="coming-soon">Coming Soon</span>
                 </article>
                 <article class="tech-product-card">
                     <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Fitness and recovery activity">
                     <h3>Recovery Tools</h3>
-                    <p>Explore tools for post-workout recovery routines.</p>
+                    
                     <span class="coming-soon">Coming Soon</span>
                 </article>
 </div>
@@ -573,5 +573,41 @@
     });
 })();
 </script>
+
+<!-- NobleBuyer moving-strip controls -->
+<script>
+(function () {
+ document.querySelectorAll(".tech-slider").forEach(function (slider) {
+  const track = slider.querySelector(".tech-slider-track");
+  if (!track || slider.dataset.controlsReady === "true") return;
+  slider.dataset.controlsReady = "true";
+  const left = document.createElement("button");
+  left.type = "button"; left.className = "tech-strip-arrow tech-strip-arrow--left";
+  left.setAttribute("aria-label", "Move strip left"); left.innerHTML = "&#8249;";
+  const right = document.createElement("button");
+  right.type = "button"; right.className = "tech-strip-arrow tech-strip-arrow--right";
+  right.setAttribute("aria-label", "Move strip right"); right.innerHTML = "&#8250;";
+  slider.append(left, right);
+  function move(direction) {
+   slider.scrollBy({ left: direction * Math.max(190, slider.clientWidth * 0.55), behavior: "smooth" });
+  }
+  left.addEventListener("click", function () { move(-1); });
+  right.addEventListener("click", function () { move(1); });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let paused = false;
+  slider.addEventListener("mouseenter", function () { paused = true; });
+  slider.addEventListener("mouseleave", function () { paused = false; });
+  slider.addEventListener("focusin", function () { paused = true; });
+  slider.addEventListener("focusout", function () { paused = false; });
+  window.setInterval(function () {
+   if (paused || document.hidden || slider.scrollWidth <= slider.clientWidth + 2) return;
+   const loopPoint = track.scrollWidth / 2;
+   if (slider.scrollLeft >= loopPoint - 2) slider.scrollLeft = 0;
+   else slider.scrollLeft += 2;
+  }, 25);
+ });
+})();
+</script>
+
 </body>
 </html>
