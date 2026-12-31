@@ -502,8 +502,10 @@
 
   function move(direction) {
    const step = Math.max(220, slider.clientWidth * 0.65);
-   if (direction < 0 && slider.scrollLeft <= 2) slider.scrollLeft = loopWidth - 1;
-   slider.scrollBy({ left: direction * step, behavior: "smooth" });
+   let nextPosition = slider.scrollLeft + direction * step;
+   if (nextPosition < 0) nextPosition += loopWidth;
+   if (nextPosition >= loopWidth) nextPosition -= loopWidth;
+   slider.scrollLeft = nextPosition;
   }
   left.addEventListener("click", function () { move(-1); });
   right.addEventListener("click", function () { move(1); });
