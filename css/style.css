@@ -1551,3 +1551,7 @@
  .tech-slider-wrap .tech-slider { padding: 7px 40px !important; }
  .tech-slider-wrap .tech-strip-arrow { width: 32px !important; height: 32px !important; font-size: 25px !important; }
 }
+
+
+/* Keep continuous JS-driven carousel movement instant; arrow clicks still request smooth scrolling. */
+.tech-slider-wrap .tech-slider { scroll-behavior: auto !important; }
